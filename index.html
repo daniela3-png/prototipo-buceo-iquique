@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buceo Iquique — Entrega Multimedia 4K</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografía limpia y moderna: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           ESTÉTICA PROTOTIPO INTERACTIVO CON JERARQUÍA VISUAL MARINA (BUCEO IQQ)
+           ========================================================================== */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f0f7ff;
+            background-image: radial-gradient(#bae6fd 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Marco de dispositivo móvil limpio */
+        .device-frame {
+            background-color: #ffffff;
+            border: 2px solid #0f172a;
+            border-radius: 36px;
+            box-shadow: 0 22px 45px -15px rgba(14, 116, 144, 0.22), 0 0 0 6px #e0f2fe;
+        }
+
+        /* Trama submarina sutil para miniaturas de video/foto */
+        .media-wireframe-video {
+            background-color: #e0f2fe;
+            background-image: linear-gradient(135deg, #bae6fd 25%, transparent 25%),
+                              linear-gradient(225deg, #bae6fd 25%, transparent 25%),
+                              linear-gradient(45deg, #bae6fd 25%, transparent 25%),
+                              linear-gradient(315deg, #bae6fd 25%, #f0f9ff 25%);
+            background-position: 8px 0, 8px 0, 0 0, 0 0;
+            background-size: 16px 16px;
+            border-bottom: 1px solid #bae6fd;
+        }
+
+        .media-wireframe-foto {
+            background-color: #ccfbf1;
+            background-image: linear-gradient(135deg, #99f6e4 25%, transparent 25%),
+                              linear-gradient(225deg, #99f6e4 25%, transparent 25%),
+                              linear-gradient(45deg, #99f6e4 25%, transparent 25%),
+                              linear-gradient(315deg, #99f6e4 25%, #f0fdfa 25%);
+            background-position: 8px 0, 8px 0, 0 0, 0 0;
+            background-size: 16px 16px;
+            border-bottom: 1px solid #99f6e4;
+        }
+
+        /* Scrollbar sutil dentro de la pantalla móvil */
+        .screen-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .screen-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .screen-scroll::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-6 px-4">
+
+    <!-- ======================================================================
+         ENCABEZADO DEL PROTOTIPO
+         ====================================================================== -->
+    <header class="w-full max-w-md text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/90 border border-sky-300 text-xs font-semibold text-sky-900 mb-2 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+            <span>Prototipo Interactivo • Buceo Iquique</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            Gestión y Entrega Multimedia 4K
+        </h1>
+        <p class="text-sm text-slate-600 mt-1">
+            Subida directa por sesión y descarga en calidad original sin compresión.
+        </p>
+    </header>
+
+    <!-- ======================================================================
+         SELECTOR DE VISTAS (2 PESTAÑAS DIFERENCIADAS: INSTRUCTOR Y CLIENTE)
+         ====================================================================== -->
+    <nav class="w-full max-w-[390px] mb-4">
+        <div class="grid grid-cols-2 p-1 bg-sky-100/90 border border-sky-200 rounded-xl shadow-sm">
+            <button type="button" id="tab-instructor" onclick="switchTab('instructor')" class="py-2 px-3 rounded-lg text-sm font-semibold transition-all bg-sky-700 text-white shadow-sm">
+                1. Vista Instructor
+            </button>
+            <button type="button" id="tab-cliente" onclick="switchTab('cliente')" class="py-2 px-3 rounded-lg text-sm font-semibold transition-all text-sky-900/70 hover:text-sky-950">
+                2. Vista Cliente
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         DISPOSITIVO MÓVIL INTERACTIVO
+         ====================================================================== -->
+    <main class="device-frame w-full max-w-[390px] p-3 relative">
+        <!-- Sensor / Altavoz superior minimalista -->
+        <div class="flex justify-center items-center py-1.5 mb-1">
+            <div class="w-16 h-1.5 bg-slate-200 rounded-full border border-slate-300"></div>
+        </div>
+
+        <!-- Barra de estado con acento marino -->
+        <div class="flex justify-between items-center px-4 py-1.5 bg-slate-900 border-t border-x border-slate-800 rounded-t-2xl text-[11px] font-medium text-sky-200">
+            <span>09:41</span>
+            <span class="font-semibold text-cyan-300 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                cloud.buceoiqq.cl
+            </span>
+            <span>5G • 100%</span>
+        </div>
+
+        <!-- ÁREA DE PANTALLA NAVEGABLE -->
+        <div id="app-screen" class="screen-scroll h-[620px] overflow-y-auto bg-white border border-slate-200 rounded-b-2xl p-4">
+
+            <!-- ==============================================================
+                 PESTAÑA 1: VISTA INSTRUCTOR (Subida Rápida por Día y Sesión)
+                 ============================================================== -->
+            <section id="view-instructor" class="space-y-4">
+                <!-- Título de sección -->
+                <div class="border-b border-sky-100 pb-3">
+                    <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-[10px] font-bold uppercase tracking-wider text-sky-800">Panel Operativo</span>
+                    <h2 class="text-lg font-bold text-slate-900 mt-1">Carga Rápida de Sesión</h2>
+                    <p class="text-xs text-slate-600 mt-0.5">
+                        Sube el material del día en un paso. El sistema crea la carpeta y el código QR por 30 días.
+                    </p>
+                </div>
+
+                <!-- PASO 1: Fecha y Sesión (Bloque Azul Océano) -->
+                <div class="p-3.5 rounded-xl border border-sky-200 bg-sky-50/70 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-900">
+                            <span class="w-5 h-5 rounded-full bg-sky-600 text-white text-[11px] flex items-center justify-center">1</span>
+                            Fecha y Sesión
+                        </span>
+                        <span class="text-[11px] text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md font-medium">Auto-ordenado</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div>
+                            <label for="input-fecha" class="block text-xs font-medium text-slate-700 mb-1">Fecha de inmersión</label>
+                            <input id="input-fecha" type="date" value="2026-11-22" onchange="updateSessionData()" class="w-full px-3 py-2 text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-sky-600 font-medium text-slate-800">
+                        </div>
+
+                        <div>
+                            <label for="select-sesion" class="block text-xs font-medium text-slate-700 mb-1">Sesión / Grupo</label>
+                            <select id="select-sesion" onchange="updateSessionData()" class="w-full px-3 py-2 text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-sky-600 font-medium text-slate-800">
+                                <option value="Sesión Mañana 09:00 - Bautizos">Sesión Mañana 09:00 - Bautizos</option>
+                                <option value="Sesión Mediodía 11:30 - Grupo B">Sesión Mediodía 11:30 - Grupo B</option>
+                                <option value="Sesión Tarde 14:30 - Inmersión">Sesión Tarde 14:30 - Inmersión</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-1.5 border-t border-sky-200/70 flex items-center justify-between text-[11px] text-slate-600">
+                        <span>Carpeta destino:</span>
+                        <code id="folder-path-preview" class="bg-white px-2 py-0.5 rounded border border-sky-200 text-sky-900 font-semibold">/2026-11-22/manana-0900/</code>
+                    </div>
+                </div>
+
+                <!-- PASO 2: Subida directa desde iPhone (Bloque Índigo / Carga) -->
+                <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-950">
+                            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] flex items-center justify-center">2</span>
+                            Selección de Archivos
+                        </span>
+                        <span class="text-[11px] font-semibold text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded-md">8 archivos • 1.4 GB</span>
+                    </div>
+
+                    <!-- Resumen de lote seleccionado en carrete -->
+                    <div class="p-2.5 rounded-lg border border-dashed border-indigo-300 bg-white flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-100 border border-indigo-200 flex items-center justify-center shrink-0 text-indigo-700">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-xs">
+                            <p class="font-semibold text-slate-800">Lote listo desde iPhone (9:16)</p>
+                            <p class="text-slate-500">6 videos 4K 60fps + 2 fotos originales</p>
+                        </div>
+                    </div>
+
+                    <!-- Botón principal de carga -->
+                    <button type="button" id="btn-upload" onclick="startUpload()" class="w-full py-3 px-4 bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                        </svg>
+                        <span>Subir lote de fotos y videos del día</span>
+                    </button>
+
+                    <!-- Barra de progreso limpia -->
+                    <div id="upload-progress-container" class="hidden space-y-1.5 pt-1">
+                        <div class="flex justify-between text-xs font-medium text-sky-900">
+                            <span id="upload-status">Subiendo archivos en calidad original...</span>
+                            <span id="upload-percent">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-sky-200 rounded-full overflow-hidden">
+                            <div id="upload-bar" class="h-full bg-sky-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASO 3: Código QR y Enlace Directo Generado (Bloque Esmeralda Activo) -->
+                <div id="qr-output-card" class="p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 space-y-3 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-950">
+                            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] flex items-center justify-center">3</span>
+                            Entrega a Clientes
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-600 text-white shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                            Activo 30 días
+                        </span>
+                    </div>
+
+                    <!-- Contenedor QR limpio -->
+                    <div class="bg-white p-3.5 rounded-xl border border-emerald-200 flex flex-col items-center text-center space-y-2 shadow-sm">
+                        <!-- Código QR SVG técnico limpio -->
+                        <div class="w-32 h-32 p-2 border border-slate-200 rounded-lg bg-white">
+                            <svg viewBox="0 0 100 100" class="w-full h-full fill-slate-900">
+                                <!-- Esquinas posicionamiento QR -->
+                                <path d="M5,5 h28 v28 h-28 z M10,10 v18 h18 v-18 z M14,14 h10 v10 h-10 z"/>
+                                <path d="M67,5 h28 v28 h-28 z M72,10 v18 h18 v-18 z M76,14 h10 v10 h-10 z"/>
+                                <path d="M5,67 h28 v28 h-28 z M10,72 v18 h18 v-18 z M14,76 h10 v10 h-10 z"/>
+                                <!-- Matriz de datos simulada -->
+                                <rect x="40" y="7" width="6" height="6"/><rect x="52" y="7" width="6" height="12"/>
+                                <rect x="40" y="19" width="12" height="6"/><rect x="46" y="31" width="6" height="6"/>
+                                <rect x="7" y="40" width="12" height="6"/><rect x="25" y="40" width="6" height="12"/>
+                                <rect x="7" y="52" width="6" height="6"/><rect x="19" y="55" width="12" height="6"/>
+                                <rect x="40" y="40" width="20" height="20" rx="3" fill="none" stroke="#0284c7" stroke-width="3"/>
+                                <circle cx="50" cy="50" r="4" fill="#0284c7"/>
+                                <rect x="67" y="40" width="6" height="12"/><rect x="79" y="40" width="14" height="6"/>
+                                <rect x="73" y="55" width="12" height="6"/><rect x="89" y="52" width="6" height="12"/>
+                                <rect x="40" y="67" width="12" height="6"/><rect x="58" y="67" width="6" height="14"/>
+                                <rect x="40" y="79" width="6" height="14"/><rect x="52" y="87" width="12" height="6"/>
+                                <rect x="70" y="70" width="10" height="10"/><rect x="85" y="73" width="8" height="8"/>
+                                <rect x="70" y="86" width="14" height="7"/><rect x="88" y="85" width="7" height="10"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold text-slate-900">Muestra este QR al grupo al salir del agua</p>
+                            <p id="share-url-display" class="text-[11px] font-mono font-semibold text-sky-700 mt-0.5 select-all">
+                                cloud.buceoiqq.cl/s/22nov-manana
+                            </p>
+                        </div>
+
+                        <p class="text-[11px] text-emerald-900 bg-emerald-100/80 px-2.5 py-1 rounded-md w-full">
+                            Disponible por <strong>30 días</strong> para descargar en calidad nativa.
+                        </p>
+                    </div>
+
+                    <!-- Acciones directas -->
+                    <div class="space-y-2">
+                        <button type="button" onclick="copyShareLink()" class="w-full py-2.5 px-3 bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-950 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span>Copiar enlace para WhatsApp</span>
+                        </button>
+
+                        <button type="button" onclick="switchTab('cliente')" class="w-full py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                            <span>Abrir galería como Cliente</span>
+                            <span class="text-cyan-300">→</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 PESTAÑA 2: VISTA CLIENTE (Descarga en Calidad Original 4K)
+                 ============================================================== -->
+            <section id="view-cliente" class="hidden space-y-4">
+                <!-- Encabezado de la Galería del Turista -->
+                <div class="space-y-2 border-b border-sky-100 pb-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            Disponible por 30 días • Original 4K / 60fps
+                        </span>
+                    </div>
+                    <h2 id="client-gallery-title" class="text-base font-bold text-slate-900 leading-snug">
+                        Buceo Iquique — Galería Sesión Mañana 09:00 - Bautizos (22 Nov 2026)
+                    </h2>
+                </div>
+
+                <!-- Banner informativo sin compresión con degradado marino -->
+                <div class="p-3 rounded-xl bg-gradient-to-r from-slate-900 via-sky-950 to-cyan-900 text-white flex items-start gap-2.5 shadow-sm">
+                    <svg class="w-4 h-4 text-cyan-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="text-xs leading-relaxed text-sky-50">
+                        Descarga tus fotos y videos <strong class="text-cyan-300">sin pérdida de calidad</strong> (sin compresión de WhatsApp). Compatible con Android y iPhone.
+                    </p>
+                </div>
+
+                <!-- Botón principal: Descargar todo el lote -->
+                <button type="button" onclick="simulateDownload(this, 'BuceoIquique_Sesion_Completa_4K.zip')" class="w-full py-2.5 px-4 bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-950 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-sky-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Descargar todo el lote (8 archivos • 1.4 GB)</span>
+                </button>
+
+                <!-- Cuadrícula de archivos de la sesión (6 clips/fotos) -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-800">Material de inmersión (9:16)</span>
+                        <span class="text-[11px] font-medium text-sky-700">Toca para comparar 4K</span>
+                    </div>
+
+                    <div id="media-grid" class="grid grid-cols-2 gap-2.5">
+                        <!-- Los ítems se renderizan dinámicamente desde JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Barra inferior tipo gesto iOS -->
+        <div class="flex justify-center pt-2 pb-0.5">
+            <div class="w-28 h-1 bg-slate-800 rounded-full"></div>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         TOAST DE NOTIFICACIÓN LIMPIA (FEEDBACK DE ACCIONES)
+         ====================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
+        <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-sky-700 flex items-center gap-2 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span id="toast-message">Acción completada</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL DE VISTA PREVIA CON TOGGLE: ENLACE ORIGINAL VS WHATSAPP
+         ====================================================================== -->
+    <div id="preview-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-sky-200 rounded-2xl w-full max-w-sm p-4 shadow-2xl space-y-3.5">
+            <!-- Cabecera Modal -->
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div>
+                    <h3 id="modal-clip-title" class="text-sm font-bold text-slate-900">Vista previa del archivo</h3>
+                    <p id="modal-clip-meta" class="text-[11px] font-medium text-sky-700">MP4 • 4K 60fps • 285 MB</p>
+                </div>
+                <button type="button" onclick="closePreviewModal()" class="w-7 h-7 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 flex items-center justify-center text-xs font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Toggle Comparador: Enlace Original vs WhatsApp -->
+            <div class="space-y-1.5">
+                <span class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Comparar calidad de entrega:</span>
+                <div class="grid grid-cols-2 p-1 bg-slate-100 border border-slate-200 rounded-lg">
+                    <button type="button" id="btn-mode-original" onclick="setCompareMode('original')" class="py-1.5 px-2 rounded-md text-xs font-semibold bg-sky-600 text-white transition-all shadow-sm">
+                        Enlace Original 4K
+                    </button>
+                    <button type="button" id="btn-mode-whatsapp" onclick="setCompareMode('whatsapp')" class="py-1.5 px-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        Vía WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulador Visual de Cuadro de Video -->
+            <div id="compare-viewport" class="relative h-56 rounded-xl border border-sky-300 overflow-hidden flex flex-col items-center justify-center p-4 text-center transition-all bg-sky-50/60">
+                <!-- Estado Original 4K -->
+                <div id="state-original" class="space-y-2">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-sky-600 text-white flex items-center justify-center shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-semibold">3840 × 2160 px • 60 FPS</span>
+                        <p class="text-xs font-bold text-slate-900 mt-1.5">Nitidez total y fluidez real bajo el agua</p>
+                        <p class="text-[11px] text-sky-800 mt-0.5">Archivo nativo intacto (0% recompresión)</p>
+                    </div>
+                </div>
+
+                <!-- Estado WhatsApp Comprimido -->
+                <div id="state-whatsapp" class="hidden space-y-2 w-full">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-amber-200 text-amber-800 flex items-center justify-center blur-[0.5px]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-semibold">848 × 480 px • 24 FPS (Comprimido)</span>
+                        <p class="text-xs font-bold text-slate-800 mt-1.5">Pérdida de ~80% de detalle y pixelado</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">El algoritmo del chat reduce peso y elimina metadatos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón descarga directa desde vista previa -->
+            <button type="button" id="modal-download-btn" onclick="downloadFromModal()" class="w-full py-2.5 px-4 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-sm">
+                Descargar archivo original (4K)
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         LÓGICA DE INTERACTIVIDAD DEL PROTOTIPO
+         ====================================================================== -->
+    <script>
+        // Datos simulados de la sesión actual
+        const sessionState = {
+            rawDate: '2026-11-22',
+            formattedDate: '22 Nov 2026',
+            sessionName: 'Sesión Mañana 09:00 - Bautizos',
+            slug: '22nov-manana',
+            activeClipName: ''
+        };
+
+        // Catálogo de archivos de la sesión (6 elementos diferenciados por tipo)
+        const mediaItems = [
+            { id: 1, title: 'Inmersión Grupo 01', type: 'VIDEO', spec: '4K 60fps', size: '310 MB', duration: '01:12', file: 'Inmersion_01_4K.mp4' },
+            { id: 2, title: 'Descenso Piedra Lisa', type: 'VIDEO', spec: '4K 60fps', size: '285 MB', duration: '00:58', file: 'Descenso_02_4K.mp4' },
+            { id: 3, title: 'Fauna Pez San Pedro', type: 'VIDEO', spec: '4K 60fps', size: '240 MB', duration: '00:45', file: 'Fauna_SanPedro_4K.mp4' },
+            { id: 4, title: 'Recorrido Arrecife', type: 'VIDEO', spec: '4K 60fps', size: '320 MB', duration: '01:18', file: 'Arrecife_04_4K.mp4' },
+            { id: 5, title: 'Foto Grupal Superficie', type: 'FOTO', spec: '12 MP RAW', size: '18 MB', duration: 'JPG', file: 'Foto_Grupal_01.jpg' },
+            { id: 6, title: 'Retrato Submarino', type: 'FOTO', spec: '12 MP RAW', size: '21 MB', duration: 'JPG', file: 'Retrato_Submarino_02.jpg' }
+        ];
+
+        // Renderizar la cuadrícula de archivos en Vista Cliente con diferenciación visual Video vs Foto
+        function renderMediaGrid() {
+            const grid = document.getElementById('media-grid');
+            if (!grid) return;
+
+            grid.innerHTML = mediaItems.map(item => {
+                const isVideo = item.type === 'VIDEO';
+                const cardBorder = isVideo ? 'border-sky-200' : 'border-teal-200';
+                const thumbClass = isVideo ? 'media-wireframe-video' : 'media-wireframe-foto';
+                const badgeClass = isVideo ? 'bg-sky-600 text-white' : 'bg-teal-600 text-white';
+                const iconColor = isVideo ? 'text-sky-700 border-sky-200' : 'text-teal-700 border-teal-200';
+                const btnClass = isVideo ? 'bg-sky-600 hover:bg-sky-700' : 'bg-teal-600 hover:bg-teal-700';
+
+                return `
+                <div class="border ${cardBorder} rounded-xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
+                    <!-- Miniatura interactiva -->
+                    <div onclick="openPreview('${item.title}', '${item.type} • ${item.spec} • ${item.size}', '${item.file}')" class="${thumbClass} h-28 p-2 flex flex-col justify-between cursor-pointer hover:opacity-95 transition-opacity">
+                        <div class="flex justify-between items-center">
+                            <span class="px-1.5 py-0.5 rounded ${badgeClass} text-[9px] font-bold tracking-wider">${item.type}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-white/95 border border-slate-200 text-[9px] font-semibold text-slate-700">${item.duration}</span>
+                        </div>
+                        <div class="self-center w-8 h-8 rounded-full bg-white border ${iconColor} flex items-center justify-center shadow-sm">
+                            ${isVideo 
+                                ? '<svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' 
+                                : '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>'
+                            }
+                        </div>
+                        <span class="text-[9px] font-semibold text-slate-700 bg-white/95 px-1.5 py-0.5 rounded self-start border border-slate-200">${item.spec}</span>
+                    </div>
+
+                    <!-- Info y botón descarga -->
+                    <div class="p-2 space-y-2">
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-900 truncate" title="${item.title}">${item.title}</h4>
+                            <p class="text-[11px] text-slate-500">${item.size} • Original</p>
+                        </div>
+                        <button type="button" onclick="simulateDownload(this, '${item.file}')" class="w-full py-1.5 px-2 ${btnClass} text-white text-[11px] font-semibold rounded-lg transition-colors flex items-center justify-center gap-1">
+                            <span>Descargar</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Cambiar entre Vista Instructor y Vista Cliente
+        function switchTab(tab) {
+            const viewInstructor = document.getElementById('view-instructor');
+            const viewCliente = document.getElementById('view-cliente');
+            const tabInstructor = document.getElementById('tab-instructor');
+            const tabCliente = document.getElementById('tab-cliente');
+
+            if (tab === 'instructor') {
+                viewInstructor.classList.remove('hidden');
+                viewCliente.classList.add('hidden');
+                tabInstructor.className = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all bg-sky-700 text-white shadow-sm';
+                tabCliente.className = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all text-sky-900/70 hover:text-sky-950';
+            } else {
+                viewInstructor.classList.add('hidden');
+                viewCliente.classList.remove('hidden');
+                tabCliente.className = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all bg-cyan-700 text-white shadow-sm';
+                tabInstructor.className = 'py-2 px-3 rounded-lg text-sm font-semibold transition-all text-sky-900/70 hover:text-sky-950';
+            }
+            const screen = document.getElementById('app-screen');
+            if (screen) screen.scrollTop = 0;
+        }
+
+        // Actualizar carpeta, URL y título de galería al cambiar Fecha o Sesión
+        function updateSessionData() {
+            const dateVal = document.getElementById('input-fecha').value || '2026-11-22';
+            const sessionVal = document.getElementById('select-sesion').value;
+
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            const parts = dateVal.split('-');
+            const day = parts[2] || '22';
+            const monthName = months[parseInt(parts[1], 10) - 1] || 'Nov';
+            const year = parts[0] || '2026';
+            const readableDate = `${day} ${monthName} ${year}`;
+
+            let sessionSlug = 'manana-0900';
+            if (sessionVal.includes('Mediodía')) sessionSlug = 'mediodia-1130';
+            if (sessionVal.includes('Tarde')) sessionSlug = 'tarde-1430';
+
+            const shortSlug = `${day}${monthName.toLowerCase()}-${sessionSlug.split('-')[0]}`;
+
+            sessionState.rawDate = dateVal;
+            sessionState.formattedDate = readableDate;
+            sessionState.sessionName = sessionVal;
+            sessionState.slug = shortSlug;
+
+            document.getElementById('folder-path-preview').textContent = `/${dateVal}/${sessionSlug}/`;
+            document.getElementById('share-url-display').textContent = `cloud.buceoiqq.cl/s/${shortSlug}`;
+            document.getElementById('client-gallery-title').textContent = `Buceo Iquique — Galería ${sessionVal} (${readableDate})`;
+        }
+
+        // Simular subida rápida de lote del día
+        function startUpload() {
+            const btn = document.getElementById('btn-upload');
+            const progressContainer = document.getElementById('upload-progress-container');
+            const bar = document.getElementById('upload-bar');
+            const status = document.getElementById('upload-status');
+            const percent = document.getElementById('upload-percent');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+            progressContainer.classList.remove('hidden');
+            bar.style.width = '10%';
+            percent.textContent = '10%';
+            status.textContent = 'Subiendo archivos en calidad original...';
+
+            setTimeout(() => {
+                bar.style.width = '55%';
+                percent.textContent = '55%';
+                status.textContent = 'Generando galería 4K y enlace QR (30 días)...';
+            }, 450);
+
+            setTimeout(() => {
+                bar.style.width = '100%';
+                percent.textContent = '100%';
+                status.textContent = '¡Carpeta lista y QR actualizado!';
+                btn.disabled = false;
+                btn.classList.remove('opacity-60');
+                
+                updateSessionData();
+                showToast(`Lote subido (${sessionState.formattedDate}). QR listo por 30 días.`);
+
+                const screen = document.getElementById('app-screen');
+                screen.scrollTo({ top: screen.scrollHeight, behavior: 'smooth' });
+            }, 1000);
+        }
+
+        // Copiar enlace para WhatsApp
+        function copyShareLink() {
+            const link = `https://cloud.buceoiqq.cl/s/${sessionState.slug}`;
+            const message = `Hola, aquí tienes tus fotos y videos de Buceo Iquique (${sessionState.formattedDate}) en calidad original 4K (disponible por 30 días): ${link}`;
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = message;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Enlace directo copiado al portapapeles.');
+        }
+
+        // Simular descarga directa de archivo
+        function simulateDownload(btn, fileName) {
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Descargando...</span>';
+
+            setTimeout(() => {
+                btn.innerHTML = '<span>✓ Listo</span>';
+                showToast(`Descargando "${fileName}" en calidad original 4K.`);
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                }, 1600);
+            }, 650);
+        }
+
+        // Abrir modal de previsualización con comparador
+        function openPreview(title, meta, fileName) {
+            sessionState.activeClipName = fileName;
+            document.getElementById('modal-clip-title').textContent = title;
+            document.getElementById('modal-clip-meta').textContent = meta;
+            setCompareMode('original');
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.add('hidden');
+        }
+
+        // Alternar modo de comparación en el modal (Original 4K vs WhatsApp)
+        function setCompareMode(mode) {
+            const btnOrig = document.getElementById('btn-mode-original');
+            const btnWa = document.getElementById('btn-mode-whatsapp');
+            const stateOrig = document.getElementById('state-original');
+            const stateWa = document.getElementById('state-whatsapp');
+            const viewport = document.getElementById('compare-viewport');
+
+            if (mode === 'original') {
+                btnOrig.className = 'py-1.5 px-2 rounded-md text-xs font-semibold bg-sky-600 text-white transition-all shadow-sm';
+                btnWa.className = 'py-1.5 px-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                stateOrig.classList.remove('hidden');
+                stateWa.classList.add('hidden');
+                viewport.className = 'relative h-56 rounded-xl border border-sky-300 overflow-hidden flex flex-col items-center justify-center p-4 text-center transition-all bg-sky-50/60';
+            } else {
+                btnWa.className = 'py-1.5 px-2 rounded-md text-xs font-semibold bg-amber-600 text-white transition-all shadow-sm';
+                btnOrig.className = 'py-1.5 px-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                stateWa.classList.remove('hidden');
+                stateOrig.classList.add('hidden');
+                viewport.className = 'relative h-56 rounded-xl border border-dashed border-amber-400 overflow-hidden flex flex-col items-center justify-center p-4 text-center transition-all bg-amber-50/70';
+            }
+        }
+
+        function downloadFromModal() {
+            const btn = document.getElementById('modal-download-btn');
+            simulateDownload(btn, sessionState.activeClipName);
+        }
+
+        // Mostrar toast limpio
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = text;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2800);
+        }
+
+        // Inicialización segura al cargar el DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMediaGrid();
+            updateSessionData();
+        });
+    </script>
+</body>
+</html>
